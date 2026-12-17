@@ -3,64 +3,263 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lisa Wilhelm — Creative Technologist, Educator & Local AI Builder</title>
+  <title>Lisa Wilhelm · Open Community AI Suitcase</title>
   <style>
-    :root { --bg: #f6f7f2; --card: #ffffff; --text: #1c241b; --muted: #526050; --accent: #2f5d28; --border: #dce3d8; }
+    :root {
+      --bg: #F6F7F2;
+      --card: #FFFFFF;
+      --text: #1C241B;
+      --muted: #4E5B4D;
+      --primary: #2F5D28;
+      --primary-soft: #E6EFE4;
+      --accent: #B85D19;
+      --border: #D9E0D5;
+    }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem; }
-    header { border-bottom: 2px solid var(--accent); padding-bottom: 1.5rem; margin-bottom: 2rem; }
-    h1 { margin: 0 0 0.25rem; font-size: 2rem; color: var(--accent); }
-    .subtitle { font-size: 1.05rem; color: var(--muted); margin: 0 0 1rem; font-weight: 500; }
-    .links a { display: inline-block; margin-right: 1rem; color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); }
-    h2 { font-size: 1.25rem; color: var(--accent); margin-top: 2rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem; }
-    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
-    .tag { display: inline-block; font-size: 0.75rem; background: #e6efe4; color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; margin-bottom: 0.5rem; }
-    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--muted); }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--primary); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 247, 242, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.9rem 0; flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 1rem; }
+    .nav-links { display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap; font-size: 0.92rem; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--primary); }
+    .btn {
+      display: inline-block; padding: 0.55rem 1.05rem; border-radius: 6px;
+      text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      border: 1.5px solid var(--primary); transition: opacity 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--primary); }
+    .btn:hover { opacity: 0.88; }
+
+    /* Banner & Hero */
+    .banner-wrap { margin-top: 1.5rem; }
+    .banner {
+      width: 100%; height: auto; display: block;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .hero { padding: 2.2rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; letter-spacing: 0.04em; color: var(--accent);
+      background: #F6ECE4; padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: 600;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.6rem); line-height: 1.18; margin: 0.9rem 0 0.8rem; color: var(--text); }
+    .lead { font-size: 1.12rem; color: var(--muted); max-width: 760px; margin: 0 0 1.4rem; }
+    .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .trust {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 2.6rem 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.5rem; margin: 0 0 0.75rem; color: var(--primary); }
+    .section-intro { color: var(--muted); max-width: 760px; margin: 0 0 1.4rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.3rem;
+    }
+    .card h3 { margin: 0.35rem 0 0.5rem; font-size: 1.1rem; color: var(--text); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .tag {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem; background: var(--primary-soft); color: var(--primary);
+      padding: 0.18rem 0.5rem; border-radius: 4px; font-weight: 600; margin-right: 0.35rem; margin-top: 0.65rem;
+    }
+    .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; font-weight: 700; color: var(--accent);
+    }
+
+    /* Filter */
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.4rem 0.85rem; border-radius: 20px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hidden { display: none; }
+
+    /* Footer */
+    footer { padding: 2rem 0 3rem; font-size: 0.9rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer a { text-decoration: none; font-weight: 600; margin-right: 1rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Lisa Wilhelm</h1>
-    <p class="subtitle">Creative Technologist · Cultural &amp; Music Educator · Local-First AI &amp; Audio Specialist</p>
-    <div class="links">
-      <a href="https://github.com/lisara-etik">GitHub (@lisara-etik)</a>
-      <a href="https://github.com/lisara-etik/open-community-ai-suitcase">Open Community AI Suitcase</a>
-      <a href="mailto:liesken-lisa@web.de">Contact</a>
+    <div class="wrap nav">
+      <a class="brand" href="#">Lisa Wilhelm · Open Community AI</a>
+      <nav class="nav-links">
+        <a href="#suitcase">The Suitcase</a>
+        <a href="#prototypes">Prototypes</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#work">Work With Me</a>
+        <a href="#about">About</a>
+        <a class="btn btn-primary" href="https://github.com/lisara-etik">GitHub</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <p>Based in Bielefeld, Germany, I bridge grassroots cultural work, music &amp; audio engineering, and privacy-respecting open-source technology. Over nearly two decades as an educator and community organizer, I have focused on making complex tools accessible, offline-capable, and shame-free.</p>
-
-    <h2>Selected Initiatives &amp; Prototypes</h2>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">MOZILLA FELLOWSHIP CANDIDATE</span>
-        <h3>Open Community AI Suitcase</h3>
-        <p>Borrowable air-gapped offline AI stations built from salvaged office hardware, paired with an open digital toolkit for nonprofits and marginalized peers.</p>
-      </div>
-      <div class="card">
-        <span class="tag">AUDIO &amp; WEB-MIDI</span>
-        <h3>OrbaForge &amp; Freilauf Tools</h3>
-        <p>Browser-based Web-MIDI controller mappers and low-threshold tablet ensemble apps for participatory community music-making.</p>
-      </div>
-      <div class="card">
-        <span class="tag">CIVIC &amp; ECOLOGICAL TECH</span>
-        <h3>Wickenkamp Twin &amp; Grant-Radar</h3>
-        <p>Local permaculture geodata mapping, anonymous community space trackers, and plain-language funding discovery tools.</p>
-      </div>
-      <div class="card">
-        <span class="tag">AI EVALUATION &amp; LOCAL LLMS</span>
-        <h3>Offline LLM Workflows</h3>
-        <p>Local open-weight model benchmarking (Ollama, Open WebUI, llama.cpp), German linguistic QA, and structured rubric evaluation.</p>
-      </div>
+  <main class="wrap">
+    <div class="banner-wrap">
+      <img class="banner" src="./banner.jpeg" alt="Open Community AI Workshop Banner" onerror="this.style.display='none'">
     </div>
+
+    <div class="hero">
+      <span class="eyebrow">OPEN-SOURCE COMMONS · SOVEREIGN &amp; LOCAL-FIRST AI · BIELEFELD</span>
+      <h1>Borrowable Offline AI &amp; Open Digital Tools for Real Communities</h1>
+      <p class="lead">In the spirit of Pippi Longstocking, I make the world the way I like it: portable, air-gapped AI suitcases built from salvaged office hardware, paired with a calm, zero-cost digital toolkit putting private AI in everyone's hands.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/lisara-etik/open-community-ai-suitcase">Explore the Blueprint (GitHub)</a>
+        <a class="btn btn-secondary" href="mailto:lisara@etik.com">Get in Touch</a>
+      </div>
+      <div class="trust">MIT &amp; CC-BY-SA Licensed · 100% Offline-Capable · Zero Cloud Lock-In · 60+ Field-Tested Prototypes</div>
+    </div>
+
+    <section id="suitcase">
+      <h2>The Problem &amp; The Two-Part Commons</h2>
+      <p class="section-intro">At Kulturhaus Ostblock e.V. (a 100-member cultural association in Bielefeld), even tech-savvy IT volunteers reject commercial AI due to corporate lock-in, opaque billing traps, and privacy loss—while low-income and neurodivergent peers are locked out by expensive hardware.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="num">01 / HARDWARE COMMONS</div>
+          <h3>Physical Offline AI Suitcases</h3>
+          <p>Portable, air-gapped AI stations assembled from salvaged corporate PCs and quantized open-weight models (Linux + llama.cpp). Borrowable like library books so grassroots nonprofits can analyze internal chats and files without a single byte leaving the room.</p>
+        </div>
+        <div class="card">
+          <div class="num">02 / DIGITAL COMMONS</div>
+          <h3>Digital Community Suitcase</h3>
+          <p>A curated, calm, zero-cost web toolkit consolidating 60+ field-tested prototypes: non-bureaucratic grant-finding, shame-free neurodivergent daily structure, local permaculture geodata, and collaborative browser music-making.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototypes">
+      <h2>Featured Prototypes</h2>
+      <p class="section-intro">Built for real everyday use with marginalized, neurodivergent, cultural, and ecological peers—now entering public open-source release.</p>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+        <button class="filter-btn" onclick="filterCards('audio', this)">Audio &amp; Web-MIDI</button>
+        <button class="filter-btn" onclick="filterCards('civic', this)">Civic &amp; Ecology</button>
+        <button class="filter-btn" onclick="filterCards('neuro', this)">Neurodivergent UX</button>
+      </div>
+      <div class="grid-2" id="proto-grid">
+        <div class="card" data-cat="audio">
+          <h3>Collaborative Music Canvas &amp; OrbaForge</h3>
+          <p>Browser-based Web-Audio &amp; Web-MIDI apps born from our Nordpark <em>Freilauf</em> community concert, letting amateurs make music together immediately with zero paid DAW software.</p>
+          <span class="tag">Web-Audio</span><span class="tag">Web-MIDI</span><span class="tag">Zero-Install</span>
+        </div>
+        <div class="card" data-cat="civic">
+          <h3>Wickenkamp Digital Twin</h3>
+          <p>Local permaculture and biodiversity geodata mapping connecting neighborhood garden plots (Grabeland &amp; Transition Town Bielefeld) through shared ecological knowledge.</p>
+          <span class="tag">Geodata</span><span class="tag">Permaculture</span><span class="tag">Open Data</span>
+        </div>
+        <div class="card" data-cat="civic">
+          <h3>Kulturhaus Ostblock Tools &amp; Grant-Radar</h3>
+          <p>Anonymous community space-presence tracker, web radio, and plain-language funding discovery designed to remove bureaucracy anxiety for small nonprofits.</p>
+          <span class="tag">Civic Tech</span><span class="tag">Nonprofits</span><span class="tag">Privacy</span>
+        </div>
+        <div class="card" data-cat="neuro">
+          <h3>Neuro-Companion &amp; Local LLM QA</h3>
+          <p>Shame-free executive-function tools and local open-weight model benchmarking workflows (Ollama, Open WebUI, llama.cpp) focused on cognitive accessibility.</p>
+          <span class="tag">Local AI</span><span class="tag">Accessibility</span><span class="tag">Prompt Design</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <h2>Roadmap 2027–2028</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="num">Q1 · JUN–AUG 2027</div>
+          <h3>Structure &amp; Audit</h3>
+          <p>Modular open-source cleanup of 60+ prototypes &amp; privacy workflow co-design with Kulturhaus Ostblock skeptics.</p>
+        </div>
+        <div class="card">
+          <div class="num">Q2 · SEP–NOV 2027</div>
+          <h3>Suitcase #1 &amp; Live Demo</h3>
+          <p>Assembly of the first salvaged-hardware suitcase, hands-on offline community music &amp; AI demos, and v1 Digital Suitcase launch.</p>
+        </div>
+        <div class="card">
+          <div class="num">Q3 · DEC 2027–FEB 2028</div>
+          <h3>Local Lending &amp; Workshops</h3>
+          <p>Real-world deployment in Bielefeld (Kulturhaus Ostblock &amp; Wickenkamp gardens) plus inclusive pop-up workshops.</p>
+        </div>
+        <div class="card">
+          <div class="num">Q4 · MAR–MAY 2028</div>
+          <h3>Open Playbooks &amp; Handover</h3>
+          <p>Public release of MIT / CC-BY-SA hardware build guides, accessible UI v1.0, and community handover kits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Work With Me</h2>
+      <p class="section-intro">Available for remote specialist work, open-source collaborations, and hands-on workshops.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>German AI Evaluation &amp; Linguistic QA</h3>
+          <p>Rubric-based LLM evaluation, prompt architecture, fact-checking, and editorial precision (Native DE-DE, fluent Spanish, B2 English).</p>
+        </div>
+        <div class="card">
+          <h3>Audio QA, Music Tech &amp; Prototyping</h3>
+          <p>Dedicated home studio setup (Zoom H5, Tascam US-2x2), music theory &amp; ear training, audio transcription QA, and Web-MIDI/Audio tools.</p>
+        </div>
+        <div class="card">
+          <h3>Local AI &amp; Community Workshops</h3>
+          <p>Low-barrier, shame-free introductions to privacy-first local AI, open-source tools, and creative tech for cultural hubs and nonprofits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About the Builder ("Verbindungskuh")</h2>
+      <div class="card">
+        <p><strong>Lisa Wilhelm</strong> — Creative Technologist, Music &amp; Cultural Educator (16+ years), and Grassroots Community Organizer in Bielefeld, Germany.</p>
+        <p style="margin-top:0.75rem;">In a herd of cows, there is one responsible for approaching humans, building trust, and mediating between both worlds—the <em>connector cow</em> (<em>Verbindungskuh</em>). Combining nearly two decades of audio/music pedagogy with AI-assisted rapid prototyping, I build approachable bridges between grassroots communities, marginalized peers, and sovereign open-source technology.</p>
+        <p style="margin-top:0.9rem;"><strong>Contact:</strong> <a href="mailto:lisara@etik.com">lisara@etik.com</a> · <a href="https://github.com/lisara-etik">github.com/lisara-etik</a></p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    Lisa Wilhelm · Bielefeld, Germany · Open-Source &amp; Privacy-First
+  <footer class="wrap">
+    <div>Lisa Wilhelm · Bielefeld, Germany · MIT &amp; CC-BY-SA 4.0</div>
+    <div>
+      <a href="https://github.com/lisara-etik">GitHub</a>
+      <a href="https://github.com/lisara-etik/open-community-ai-suitcase">Blueprint Repo</a>
+      <a href="mailto:lisara@etik.com">lisara@etik.com</a>
+    </div>
   </footer>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#proto-grid .card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+      });
+    }
+  </script>
 </body>
 </html>
